@@ -69,7 +69,7 @@ I matched this by using the function for 5 rolls at a time but that was simulate
 The `bet_less` variable is sum of the rolls would add to less than 7 3 times, so this is simulated through rolls 1-3 being less than 7.
 Then there is the `bet_sev` because they then bet it would be exactly 7 twice and this is done through rolls 4 and 5 being equal to 7.
 Then with the and statement it puts in whether the bet that happened is `true` or `false`.
-Then the `win_odds` are the sum of the trues in the simulation divided by the number of rolls to get the proportion of times this bet happened.
+Then the `win_odds` are the sum of the trues in the simulation divided by the number of games to get the proportion of times this bet happened.
 Then the percentage is simply calculated by taking the odds multiplied by 100.
 Then this was pasted with the message.
 ```
@@ -239,9 +239,10 @@ I logged in then navigated to the designated space then made my folder. I the co
 ```Bash
 cd /scratch/marquezlab/BIOL2214
 mkdir Chase_Zellman
-cp ../download_clean_qc.sh download_clean_qc.sh
-cp ../SampleList.txt SampleList.txt
-cp -r ../software
+cd Chase_Zellman
+cp ../download_clean_qc.sh .
+cp ../SampleList.txt .
+cp -r ../software .
 ```
 
 ### C.
