@@ -12,13 +12,13 @@ The necessary tools that need to be installed in order to run this code are `Min
 ### Data 
 Data is either downloaded straight from [NCBI](https://www.ncbi.nlm.nih.gov/) or [research data](https://datadryad.org/dataset/doi:10.5061/dryad.zw3r2289j) that comes from a scientific paper and can be found through the link. 
 
-### 1. Anura_Pieline_wgf_Script.sh
+### 1. Anura_Pipeline_wgf_Script.sh
   This is the main script ran normally on the cluster. It contains the other two scripts as well that will be run as jobs later in the script. The startup is pretty straightforward and loads my tools and envrionment. `input="$1"` is one of the most important pieces of code through the code because this is what takes first argument as the file to be sorted through. I then use `mkdir` to make all the directories that will hold future files. I then declare a variable for Xenopus Tropicalis (XT) my reverse blast species `Xenopus_Tropicalis="GCF_000004195.4"` in order to make things easier with writing code later. I then download XT's protein information and create a blast database we will use later for the reverse blast. My main loop for the code is next 
 ```Bash
 while read -r accession; do
     sbatch --account=marquezlab_main --mem=10G --time=23:00:00 \
     --job-name=Opsin_Project${accession} --wait OP_loop.sh ${accession} &
-done < "${input}"S
+done < "${input}"
 wait
 ```
 This reads through the file that we give it that contains our species `accessions` and goes line by line and submits a job for each species using the `OP_loop.sh`. Some important things I learned here was the `--wait`, `&`, and `wait` at the end of the script this submits all my jobs but then waits to move on with the script until each job is done running and the loop is done running. Then after this the `CMI_script.sh` is ran as a job as well and then the script is over. 
